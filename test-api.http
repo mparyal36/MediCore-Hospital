@@ -1,0 +1,24 @@
+GET http://localhost:5000/api/protected/dashboard-stats
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc5NTI1MjA3OSwiZXhwIjoxNzk1MzM4NDc5fQ.tC0dCXSZU_dXDqCMzbD4zjDGXkuCRN6XDIJiv-mcGi4
+
+### Get All Patients
+GET http://localhost:5000/api/patients/all
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc5NTI1MjA3OSwiZXhwIjoxNzk1MzM4NDc5fQ.tC0dCXSZU_dXDqCMzbD4zjDGXkuCRN6XDIJiv-mcGi4
+
+### Get All Doctors
+GET http://localhost:5000/api/staff/doctors
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc5NTI1MjA3OSwiZXhwIjoxNzk1MzM4NDc5fQ.tC0dCXSZU_dXDqCMzbD4zjDGXkuCRN6XDIJiv-mcGi4
+
+### Get all staff members (Admin only)### Get all staff members (Admin only)
+GET http://localhost:5000/api/staff/all
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc5NTI2OTI4MywiZXhwIjoxNzk1MzU1NjgzfQ._an68gCXEmD1JI6jRZ1gpuNGhdc7FEG9vUadnTWM1Aw
+
+//Medical Recorde
+
+GET http://localhost:5000/api/medical-records/all
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc5NTI2OTI4MywiZXhwIjoxNzk1MzU1NjgzfQ._an68gCXEmD1JI6jRZ1gpuNGhdc7FEG9vUadnTWM1Aw
+
+GET http://localhost:5000/api/medical-records/all
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc5NTI2OTI4MywiZXhwIjoxNzk1MzU1NjgzfQ._an68gCXEmD1JI6jRZ1gpuNGhdc7FEG9vUadnTWM1Aw
+
+

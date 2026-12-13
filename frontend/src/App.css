@@ -1,0 +1,1301 @@
+/* =====================================
+   GLOBAL STYLES
+===================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+  line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+h1, h2, h3, h4 {
+  margin-top: 0;
+}
+
+/* =====================================
+   LOGIN PAGE
+===================================== */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #e6f4f0 0%, #f1f5f9 100%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  padding: 38px 35px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(18, 59, 53, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.login-card h1 {
+  color: #176b55;
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.login-card > p {
+  text-align: center;
+  color: #64748b;
+  margin-bottom: 26px;
+  font-size: 14px;
+}
+
+.login-card label {
+  display: block;
+  margin: 15px 0 7px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #334155;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-card input:focus {
+  outline: none;
+  border-color: #176b55;
+  box-shadow: 0 0 0 3px rgba(23, 107, 85, 0.14);
+}
+
+.login-card button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 24px;
+  background: #176b55;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.login-card button:hover {
+  background: #125542;
+}
+
+.login-card button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.login-message {
+  color: #176b55;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.login-card .login-message {
+  color: #b91c1c;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+/* =====================================
+   DASHBOARD LAYOUT
+===================================== */
+
+.dashboard {
+  min-height: 100vh;
+  display: flex;
+  background: #f1f5f9;
+}
+
+.sidebar {
+  width: 250px;
+  background: #123b35;
+  color: #ffffff;
+  padding: 25px 16px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.06);
+}
+
+.sidebar h2 {
+  color: #ffffff;
+  font-size: 22px;
+  margin-bottom: 6px;
+  padding-left: 8px;
+}
+
+.sidebar-role {
+  color: #a7d9c7;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 25px;
+  padding-left: 8px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar nav button,
+.logout-btn {
+  background: transparent;
+  color: #e2e8f0;
+  border: none;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar nav button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.sidebar nav button.active {
+  background: #176b55;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.logout-btn {
+  margin-top: auto;
+  background: #b91c1c;
+  color: #ffffff;
+  text-align: center;
+  font-weight: 600;
+}
+
+.logout-btn:hover {
+  background: #991b1b;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 25px 30px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  padding: 18px 24px;
+  border-radius: 12px;
+  margin-bottom: 28px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.topbar h2 {
+  font-size: 22px;
+  color: #123b35;
+  margin-bottom: 4px;
+}
+
+.topbar p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  gap: 4px;
+}
+
+.user-info strong {
+  color: #1e293b;
+  font-size: 15px;
+}
+
+.user-info span {
+  display: inline-block;
+  background: #e6f4f0;
+  color: #176b55;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.main-content > h1 {
+  font-size: 28px;
+  color: #123b35;
+  margin-bottom: 8px;
+}
+
+.welcome-text {
+  color: #64748b;
+  margin-bottom: 25px;
+  font-size: 15px;
+}
+
+/* =====================================
+   DASHBOARD & REPORT CARDS
+===================================== */
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.dashboard-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #176b55;
+  border-radius: 12px;
+  padding: 22px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(18, 59, 53, 0.1);
+}
+
+.dashboard-card h3 {
+  color: #475569;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.dashboard-card h1,
+.dashboard-card h2 {
+  color: #123b35;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.dashboard-card p {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.dashboard-card span {
+  color: #176b55;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =====================================
+   GENERAL CONTENT PANEL
+===================================== */
+
+.content-panel {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.content-panel > h2 {
+  color: #123b35;
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.content-panel > h3 {
+  color: #1e293b;
+  font-size: 18px;
+  margin: 26px 0 12px;
+}
+
+.content-panel p {
+  margin-top: 12px;
+  color: #64748b;
+}
+
+/* Top action buttons inside panels (e.g. + Add Staff) */
+.content-panel > div > button,
+.add-patient-btn {
+  background-color: #176b55;
+  color: #ffffff;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 10px 0 18px;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.content-panel > div > button:hover,
+.add-patient-btn:hover {
+  background-color: #125542;
+  transform: translateY(-1px);
+}
+
+/* =====================================
+   PATIENT SEARCH BAR
+===================================== */
+
+.patient-search {
+  margin: 18px 0;
+  max-width: 500px;
+}
+
+.patient-search input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #f8fafc;
+  transition: all 0.2s;
+}
+
+.patient-search input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #176b55;
+  box-shadow: 0 0 0 3px rgba(23, 107, 85, 0.12);
+}
+
+/* =====================================
+   STAFF & PATIENT FORMS (CLEAN UNIFIED)
+===================================== */
+
+.content-panel.staff-form,
+.patient-form {
+  width: 100%;
+  max-width: 880px;
+  margin: 20px 0 28px;
+  padding: 28px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.patient-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 22px;
+}
+
+.staff-form h3,
+.patient-form h3 {
+  grid-column: 1 / -1;
+  margin: 0 0 16px;
+  color: #176b55;
+  font-size: 20px;
+}
+
+.staff-form h4 {
+  margin: 24px 0 14px;
+  color: #176b55;
+  font-size: 16px;
+}
+
+.staff-form .staff-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.staff-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.staff-form .form-group label,
+.patient-form label {
+  display: block;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.staff-form .form-group input,
+.staff-form .form-group select,
+.patient-form input,
+.patient-form select,
+.patient-form textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.patient-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.staff-form .form-group input:focus,
+.staff-form .form-group select:focus,
+.patient-form input:focus,
+.patient-form select:focus,
+.patient-form textarea:focus {
+  outline: none;
+  border-color: #176b55;
+  box-shadow: 0 0 0 3px rgba(23, 107, 85, 0.12);
+}
+
+.staff-form > button,
+.patient-form button[type="submit"] {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  background: #176b55;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.staff-form > button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.staff-form > button:hover,
+.patient-form button[type="submit"]:hover {
+  background: #125542;
+}
+
+.patient-form button[type="button"] {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.patient-form button[type="button"]:hover {
+  background: #cbd5e1;
+}
+
+.patient-form p {
+  grid-column: 1 / -1;
+}
+
+.staff-form button:disabled,
+.patient-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   GENERAL FORM CONTAINER (MEDICAL RECORDS, LAB, PRESCRIPTIONS)
+===================================== */
+
+.form-container {
+  background: #f8fafc;
+  padding: 25px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  margin: 18px 0 28px;
+  max-width: 850px;
+}
+
+.form-container h3 {
+  color: #176b55;
+  font-size: 20px;
+  margin-bottom: 18px;
+}
+
+.form-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-container label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #334155;
+  margin-top: 4px;
+}
+
+.form-container input,
+.form-container select,
+.form-container textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-container textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.form-container input:focus,
+.form-container select:focus,
+.form-container textarea:focus {
+  outline: none;
+  border-color: #176b55;
+  box-shadow: 0 0 0 3px rgba(23, 107, 85, 0.12);
+}
+
+.form-container button[type="submit"] {
+  align-self: flex-start;
+  margin-top: 8px;
+  background: #176b55;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.form-container button[type="submit"]:hover {
+  background: #125542;
+}
+
+.form-container button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   APPOINTMENT & AVAILABILITY FORM
+===================================== */
+
+.appointment-form {
+  max-width: 650px;
+  margin: 20px 0 28px;
+  padding: 25px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.appointment-form h3 {
+  color: #176b55;
+  margin-bottom: 8px;
+}
+
+.appointment-form label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  color: #334155;
+  margin-top: 4px;
+}
+
+.appointment-form input,
+.appointment-form select,
+.appointment-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #ffffff;
+}
+
+.appointment-form input:focus,
+.appointment-form select:focus,
+.appointment-form textarea:focus {
+  outline: none;
+  border-color: #176b55;
+  box-shadow: 0 0 0 3px rgba(23, 107, 85, 0.12);
+}
+
+.appointment-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.appointment-form button {
+  align-self: flex-start;
+  background: #176b55;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-weight: 600;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.appointment-form button:hover {
+  background: #125542;
+}
+
+/* =====================================
+   PASSWORD RESET FORM
+===================================== */
+
+.password-reset-form {
+  background: #f8fafc;
+  padding: 24px;
+  margin: 20px 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  max-width: 500px;
+}
+
+.password-reset-form h3 {
+  margin-bottom: 10px;
+  color: #176b55;
+}
+
+.password-reset-form label {
+  display: block;
+  margin: 12px 0 7px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.password-reset-form input {
+  width: 100%;
+  padding: 11px 14px;
+  margin-bottom: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.password-reset-form button {
+  padding: 10px 18px;
+  margin-right: 10px;
+  border: none;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.password-reset-form button[type="submit"] {
+  background: #176b55;
+  color: #ffffff;
+}
+
+.password-reset-form button[type="button"] {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+/* =====================================
+   PRESCRIPTIONS PAGE SPECIFIC
+===================================== */
+
+.prescriptions-page .form-container form {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px 18px;
+}
+
+.prescriptions-page .form-container button[type="submit"] {
+  grid-column: 2;
+  justify-self: start;
+}
+
+/* =====================================
+   BILLING & PAYMENT FORMS
+===================================== */
+
+.form-container .billing-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.billing-form input[readonly] {
+  background-color: #edf5f1;
+  color: #176b55;
+  font-weight: 600;
+  cursor: not-allowed;
+}
+
+.billing-form button {
+  grid-column: 1 / -1;
+}
+
+/* Inline Record Payment Form inside Billing Table */
+.payment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 185px;
+}
+
+.payment-form input,
+.payment-form select {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 12px;
+  background: #ffffff;
+}
+
+.payment-form input:focus,
+.payment-form select:focus {
+  outline: none;
+  border-color: #176b55;
+}
+
+.payment-form button {
+  background: #176b55;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.payment-form button:hover {
+  background: #125542;
+}
+
+/* =====================================
+   UNIFIED MODERN TABLES
+===================================== */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.table-container table,
+table {
+  width: 100%;
+  min-width: 950px;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.table-container th,
+table th {
+  padding: 14px 12px;
+  background: #123b35;
+  color: #ffffff;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table-container td,
+table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.table-container tbody tr:nth-child(even),
+table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.table-container tbody tr:hover,
+table tbody tr:hover {
+  background: #edf6f3;
+}
+
+/* Table Select & Textarea (Appointments Status & Lab Results) */
+table td select {
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 12px;
+  background: #ffffff;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+table td textarea {
+  width: 100%;
+  min-width: 160px;
+  min-height: 60px;
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* General Table Action Buttons */
+table td button {
+  padding: 8px 12px;
+  margin: 2px 4px 2px 0;
+  border: none;
+  border-radius: 6px;
+  background: #176b55;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+table td button:hover {
+  background: #125542;
+  transform: translateY(-1px);
+}
+
+/* Patient Table Specific Two-Button Styling (Reset Password & Edit Details) */
+table td:last-child button:nth-child(2) {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+table td:last-child button:nth-child(2):hover {
+  background: #bfdbfe;
+}
+
+/* =====================================
+   ERROR MESSAGES
+===================================== */
+
+.error-message {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 11px 15px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin: 14px 0;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 18px;
+  }
+
+  .sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .logout-btn {
+    margin-top: 16px;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .prescriptions-page .form-container form,
+  .form-container .billing-form,
+  .staff-form .staff-form-grid,
+  .patient-form {
+    grid-template-columns: 1fr;
+  }
+
+  .prescriptions-page .form-container button[type="submit"] {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .main-content {
+    padding: 14px;
+  }
+
+  .content-panel {
+    padding: 18px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .user-info {
+    text-align: left;
+  }
+}
+
+/* =====================================
+   MULTI-MEDICINE PRESCRIPTION BUILDER
+===================================== */
+
+.prescriptions-page .multi-rx-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.rx-patient-row,
+.rx-instructions-row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.medicines-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.medicines-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.medicines-header h4 {
+  margin: 0;
+  color: #123b35;
+  font-size: 16px;
+}
+
+.add-med-btn {
+  background: #e6f4f0;
+  color: #176b55;
+  border: 1px solid #176b55;
+  padding: 8px 14px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.add-med-btn:hover {
+  background: #176b55;
+  color: #ffffff;
+}
+
+.medicine-row-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #176b55;
+  border-radius: 9px;
+  padding: 15px;
+}
+
+.medicine-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #176b55;
+}
+
+.remove-med-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.remove-med-btn:hover {
+  background: #fecaca;
+}
+
+.medicine-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 850px) {
+  .medicine-fields-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .medicine-fields-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* =====================================
+   SEARCH, FILTER PILLS & STATUS BADGES
+===================================== */
+
+.filter-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 15px 0 18px;
+}
+
+.filter-toolbar input {
+  max-width: 340px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 14px;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill-btn {
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  border: 1px solid #cbd5e1 !important;
+  padding: 6px 12px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.pill-btn.active {
+  background: #176b55 !important;
+  color: #ffffff !important;
+  border-color: #176b55 !important;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.status-badge.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-badge.info {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.status-badge.warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-badge.danger {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-badge.default {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+/* =====================================
+   CSV EXPORT & REPORT HEADERS
+===================================== */
+
+.report-header-bar,
+.report-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.report-section-header {
+  margin-top: 26px;
+}
+
+.export-csv-btn {
+  background: #0f766e !important;
+  color: #ffffff !important;
+  padding: 9px 15px !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+.export-csv-btn:hover {
+  background: #115e59 !important;
+}
+
+/* =====================================
+   PATIENT CLINICAL HISTORY MODAL
+===================================== */
+
+.link-btn {
+  background: transparent !important;
+  color: #176b55 !important;
+  padding: 0 !important;
+  font-weight: 700 !important;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.history-modal {
+  background: #ffffff;
+  width: 100%;
+  max-width: 680px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+.history-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+.history-modal-header h3 {
+  margin: 0 0 4px;
+  color: #123b35;
+}
+
+.history-modal-header p {
+  margin: 0;
+  font-size: 14px;
+  color: #475569;
+}
+
+.close-modal-btn {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+  padding: 6px 12px !important;
+  font-size: 12.5px !important;
+}
+
+.history-modal-body h4 {
+  margin: 16px 0 8px;
+  color: #176b55;
+  font-size: 15px;
+  border-left: 3px solid #176b55;
+  padding-left: 8px;
+}
+
+.history-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #1e293b;
+}
+
+.muted-text {
+  color: #64748b;
+  font-size: 13px;
+  margin: 4px 0 10px;
+}
